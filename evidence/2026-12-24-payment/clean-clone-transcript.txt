@@ -1,0 +1,16 @@
+$ git clone pack5 clone5
+$ cd clone5 && git rev-parse HEAD
+3d9e1d0a188d692993f320217fe8dafece4d202c
+$ python3 evidence/2026-12-24-payment/harness/model.py > /tmp/harness-out.json 2>/tmp/harness-err.log; echo exit:$?; cat /tmp/harness-err.log
+exit:0
+HARNESS PASS: 44/44 cases passed
+overall_pass: True cases: 44 passed: 44
+$ cd evidence/2026-12-24-payment && sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+clean-clone-transcript.txt: OK
+CLEAN CLONE PASS
